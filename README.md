@@ -170,4 +170,4 @@ run of MemTick boards.
 ## Links
 
 - [PCBWay project page](https://www.pcbway.com/project/shareproject/W1012940AS3P3_MemTick_Core_MC_RevA_2d2023c9.html)
-- [Hackaday.io](https://hackaday.io/projects/hacker/1922058)
+- [Hackaday.io](https://hackaday.io/project/207499-memtick-a-486-heartbeat-for-the-modern-pc)
