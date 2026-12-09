@@ -1,4 +1,4 @@
-# MemTick Rev MC-A: Assembly and Programming
+# MemTick Rev B: Assembly and Programming
 
 Hand assembly, about 25 minutes per card. Everything is through-hole except U1 (SOIC-20) and Q1 (SOT-23).
 
@@ -7,7 +7,7 @@ Hand assembly, about 25 minutes per card. Everything is through-hole except U1 (
 - Temperature-controlled soldering iron (fine conical or 1.6 mm chisel tip)
 - Flux (pen or gel) and desoldering braid
 - Tweezers, flush cutters, multimeter
-- UPDI programmer (Arduino Pro Micro with microUPDI firmware, or a USB-serial adapter with a Schottky diode for SerialUPDI)
+- UPDI programmer (CP2102 or CH340 serial adapter with a 1 kΩ resistor from RX to TX (SerialUPDI))
 
 ## Assembly order
 
@@ -19,7 +19,7 @@ Solder from the lowest parts to the tallest.
 4. **D1 (1N4001).** The band on the diode goes to the **square pad** (marked K).
 5. **D2 (LED, optional).** The short leg (flat side of the case) goes to the **square pad**.
 6. **C1 (100 nF) and C2 (10 uF).** Ceramic, no polarity.
-7. **C3 (100 uF electrolytic). READ THIS:** on Rev MC-A the silkscreen polarity is reversed. The **square pad is GND**. Fit C3 with the **stripe (negative lead) to the square pad** and the long (positive) lead to the round pad. Fitting it to the silkscreen marking will reverse-bias it on 12 V. Fixed in Rev B.
+7. **C3 (100 uF electrolytic).** Long lead to the square "+" pad, stripe to the round pad.
 8. **R5 (68 ohm, 2 W).** Mount it 2 to 3 mm above the board; it gets warm.
 9. **SW1, SW2, SW3 (DIP switches).** Check that each one sits flat before soldering all 8 pins.
 10. **J2 (4-pin) and J3 (3-pin) headers.**
@@ -36,7 +36,7 @@ With a bench supply, or with the card in a PC that is switched off:
 ## Programming (UPDI)
 
 1. Install megaTinyCore in the Arduino IDE.
-2. Select **Tools > Board > ATtiny3216** (megaTinyCore), **Clock: 10 MHz internal**, and your programmer.
+2. Select **Tools > Board > ATtiny3226/3216/1626/1616/1606/826/816/806/426/416/406** (not the Optiboot one), **Clock: 8 MHz internal**, and your programmer.
 3. Connect the programmer to **J3**: pin 1 (square) = UPDI, pin 2 = GND, pin 3 = VCC.
 4. **Program the card out of the PC.** Never connect the programmer's VCC while the card is in a powered PC.
 5. Open `MemTick.ino` and click **Upload Using Programmer**.

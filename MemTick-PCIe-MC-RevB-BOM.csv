@@ -17,4 +17,4 @@ LS1,1,Speaker 8 ohm 28 mm,8 ohm 2 W speaker with 152 mm leads (wire pads),Solder
 J1,1,PCIe x1 edge,PCB edge fingers (part of the board),BUS_PCIexpress_x1,-,-,-
 HW1,1,Bracket,PCIe x1 bracket,-,Generic,-,-
 HW2,2,M2 screw + nut,Speaker mounting (nylon M2 x 6 mm recommended),-,Generic,-,-
-PCB,1,MemTick Rev MC-A,2-layer FR-4 1.6 mm ENIG 78.5 x 68.9 mm with 30 deg bevelled fingers,-,PCBWay,-,-
+PCB,1,MemTick MC Rev B,2-layer FR-4 1.6 mm ENIG 78.5 x 68.9 mm with 30 deg bevelled fingers,-,PCBWay,-,-

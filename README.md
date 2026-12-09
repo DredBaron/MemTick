@@ -1,6 +1,6 @@
 # MemTick: A 486 Heartbeat for the Modern PC
 
-![MemTick Rev MC-A render](Memtick-PCIe-MC-Front.png)
+![MemTick MC RevB render](Memtick-PCIe-MC-Front.png)
 
 MemTick is a low-profile PCIe x1 card that brings back the sound of an early
 1990s PC starting up: the fast ticking of the AMI BIOS memory count, followed
@@ -11,8 +11,14 @@ through your memory with that familiar rattle of ticks and finishes with the bee
 No drivers, no software, no USB cable. The operating system never knows it's
 there, so it works with Windows, Linux or anything else that boots.
 
-**Status:** Rev MC-A boards are in production. Untested on hardware so far;
-first power-up and a demo video are coming soon.
+**Status:** First Rev MC-A cards are assembled and working. Rev MC-B Gerbers
+in this repo include the Q1 fix. A demo video is coming soon.
+
+**Errata, Rev MC-A first batch (Gerbers dated 2026-11-23):** Q1's source and
+drain pads are swapped, which makes the speaker very quiet and keeps R5 hot.
+Fix: mount Q1 upside down, rotated so its single leg (drain) sits on the
+top-left pad. The gate then lands on the top-right pad (arrow) and the source
+on the bottom pad.
 
 ## Why
 
@@ -37,7 +43,7 @@ touches the data lanes, so it cannot interfere with the system.
   stops and starts over, just like the real thing.
 - **Sound:** an AO3400A MOSFET switches the speaker from the slot's 12 V supply
   through a 68 Ω, 2 W current-limiting resistor, with a 1N4001 flyback diode for
-  protection. Each tick is a short pulse; the beep is a tone near 900 Hz, close
+  protection. Each tick is a short pulse. The beep is a tone near 900 Hz, close
   to the on-board speaker's resonant frequency.
 - **Speaker choice:** a 28 mm speaker mounts on the card with two M2 screws, or
   connect your case's front-panel speaker to the J2 header instead.
@@ -58,7 +64,7 @@ board next to each switch.
 |---|---|---|
 | TRBO | Turbo | Count runs at double speed |
 | LOUD | Loud | Full volume (OFF gives a softer level) |
-| COLD | Cold boot only | Count plays only on the first boot after power-on; warm resets stay quiet |
+| COLD | Cold boot only | Count plays only on the first boot after power-on. Warm resets stay quiet |
 | PROF | Profile | Count starts slow and speeds up, like older machines testing their first block of memory |
 
 **SW2 and SW3: memory size in GB**
@@ -84,19 +90,19 @@ Turn on the switches that add up to your installed RAM. Any size from 1 to
 
 - Low-profile PCIe x1 board, 78.5 x 68.9 mm, 2 layers, 1.6 mm FR-4, ENIG finish
   with bevelled gold fingers
-- Mostly through-hole parts; only the ATtiny3216 (SOIC-20) and the AO3400A
+- Mostly through-hole parts, only the ATtiny3216 (SOIC-20) and the AO3400A
   (SOT-23) are surface mount
 - 3-pin UPDI header (J3) for programming and firmware updates
 - 4-pin case speaker header (J2): pin 1 speaker +, pin 4 speaker -
 - Status LED
 
-Parts list: [`MemTick-RevMC-A-BOM.csv`](MemTick-RevMC-A-BOM.csv), with DigiKey
+Parts list: [`MemTick-PCIe-MC-RevB-BOM.csv`](MemTick-PCIe-MC-RevB-BOM.csv), with DigiKey
 part numbers.
 
 ## Building one
 
 The step-by-step guide is in
-[`MemTick-RevMC-A-Assembly.md`](MemTick-RevMC-A-Assembly.md): solder order,
+[`MemTick-PCIe-MC-RevB-Assembly.md`](MemTick-PCIe-MC-RevB-Assembly.md): solder order,
 polarity of each part, first power-up checks and programming.
 
 To order boards, upload the zip of the [`gerbers/`](gerbers) folder to your PCB
@@ -120,7 +126,7 @@ values are grouped at the top of the file so they're easy to adjust.
    `http://drazzy.com/package_drazzy.com_index.json`
 2. Install **megaTinyCore** from **Tools > Board > Boards Manager**.
 3. Under **Tools**, set:
-   - Board: **ATtiny3216/1616/1606/816/806/416/406**
+   - Board: **ATtiny3226/3216/1626/1616/1606/826/816/806/426/416/406** (not the Optiboot one)
    - Chip: **ATtiny3216**
    - Clock: **8 MHz internal**
 4. Connect a UPDI programmer to J3:
@@ -136,10 +142,11 @@ values are grouped at the top of the file so they're easy to adjust.
 
 Any UPDI programmer works. Two easy options:
 
-- **SerialUPDI:** a USB-to-serial adapter (CH340 or CP2102) with a 4.7 kΩ
-  resistor between TX and RX. Select **SerialUPDI** as the programmer.
-- **jtag2updi:** an Arduino Pro Micro (5V/16MHz) flashed with jtag2updi. Select
-  **jtag2updi** as the programmer.
+- **SerialUPDI:** a USB-to-serial adapter (CH340 or CP2102) with a 1 kΩ
+  resistor from RX to TX. TX goes to UPDI. Select **SerialUPDI** as the programmer.
+- **An ESP32 DevKit board:** jumper EN to GND to hold the ESP32 in reset, and its
+  on-board CP2102 becomes the serial adapter above. Wire TX0 to UPDI, RX0 to TX0
+  through 1 kΩ, plus 3V3 and GND. Select **SerialUPDI 230400** as the programmer.
 
 ## Repository contents
 
@@ -147,10 +154,10 @@ Any UPDI programmer works. Two easy options:
 |---|---|
 | `Memtick-PCIe-MC.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | KiCad 10 project |
 | `Memtick-PCIe-MC.pdf` | Schematic |
-| `gerbers/` | Gerber and drill files for Rev MC-A |
+| `gerbers/` | Gerber and drill files for Rev MC-B |
 | `MemTick/` | Firmware and its MIT license |
-| `MemTick-RevMC-A-BOM.csv` | Bill of materials |
-| `MemTick-RevMC-A-Assembly.md` | Assembly guide |
+| `MemTick-PCIe-MC-RevB-BOM.csv` | Bill of materials |
+| `MemTick-PCIe-MC-RevB-Assembly.md` | Assembly guide |
 | `*.png` | Board renders |
 
 ## License

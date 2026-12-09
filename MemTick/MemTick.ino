@@ -1,6 +1,6 @@
 /*
   MemTick: A 486 Heartbeat for the modern PC
-  Firmware for MemTick Rev MC-A (ATtiny3216, SOIC-20)
+  Firmware for MemTick MC RevB (ATtiny3216, SOIC-20)
 
   Recreates the AMI BIOS memory-count ticks and the POST beep each time
   the PC boots, driven by the PCIe PERST# signal.
